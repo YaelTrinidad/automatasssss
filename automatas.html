@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Del Código Intermedio al Código Objeto - Infografía</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #1e3c72;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .definition-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .definition-box h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+        
+        .definition-box ul {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+        
+        .definition-box li {
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+        
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .flow-step {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .flow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .flow-step h4 {
+            color: #1e3c72;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .flow-step p {
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .arrow {
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .comparison-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .comparison-table th {
+            padding: 18px;
+            font-size: 1.1em;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comparison-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .comparison-table tbody tr:hover {
+            background: #e3f2fd;
+        }
+        
+        .example-box {
+            background: #fff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .example-box h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+            margin: 15px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .code-block .comment {
+            color: #75715e;
+        }
+        
+        .code-block .keyword {
+            color: #66d9ef;
+        }
+        
+        .code-block .operator {
+            color: #f92672;
+        }
+        
+        .stages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stage-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stage-card .number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .stage-card h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        
+        .mapping-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 25px 0;
+        }
+        
+        .mapping-item {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .mapping-item h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .mapping-item ul {
+            margin-left: 20px;
+        }
+        
+        .mapping-item li {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        .references {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+        
+        .references h3 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .references ol {
+            margin-left: 25px;
+        }
+        
+        .references li {
+            margin: 15px 0;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .flow-diagram {
+                flex-direction: column;
+            }
+            
+            .arrow {
+                transform: rotate(90deg);
+            }
+            
+            .mapping-box {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .translation-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .translation-step {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        
+        .translation-step h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .step-arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #667eea;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Del Código Intermedio al Código Objeto</h1>
+            <p>Proceso de Generación de Código en la Compilación</p>
+        </div>
+        
+        <div class="content">
+            <!-- Sección 1: Definición -->
+            <div class="section">
+                <h2>1. ¿Qué es el Código Objeto?</h2>
+                
+                <div class="definition-box">
+                    <h3>Definición</h3>
+                    <p><strong>El código objeto</strong> es el resultado de traducir el código intermedio o fuente a lenguaje máquina o ensamblador específico para una arquitectura de procesador determinada.</p>
+                    
+                    <h3 style="margin-top: 25px;">Funciones Principales:</h3>
+                    <ul>
+                        <li>✓ Representa instrucciones ejecutables directamente por el procesador</li>
+                        <li>✓ Contiene código binario o nemotécnico optimizado</li>
+                        <li>✓ Incluye información para el proceso de enlazado (símbolos, direcciones)</li>
+                        <li>✓ Puede almacenarse en archivos objeto (.o, .obj) para reutilización</li>
+                        <li>✓ Es específico para una arquitectura (x86, ARM, MIPS, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Sección 2: Flujo Completo -->
+            <div class="section">
+                <h2>2. Flujo Completo del Proceso de Compilación</h2>
+                
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <h4>Código Fuente</h4>
+                        <p>Alto nivel, legible por humanos</p>
+                        <div class="code-block">int x = a + b * c;</div>
+                    </div>
+                    
+                    <div class="arrow">→</div>
+                    
+                    <div class="flow-step">
+                        <h4>Código Intermedio</h4>
+                        <p>Representación abstracta</p>
+                        <div class="code-block">T1 = b * c<br>T2 = a + T1<br>x = T2</div>
+                    </div>
+                    
+                    <div class="arrow">→</div>
+                    
+                    <div class="flow-step">
+                        <h4>Código Objeto</h4>
+                        <p>Instrucciones de máquina</p>
+                        <div class="code-block">MOV R1, [b]<br>MUL R1, [c]<br>ADD R1, [a]<br>MOV [x], R1</div>
+                    </div>
+                    
+                    <div class="arrow">→</div>
+                    
+                    <div class="flow-step">
+                        <h4>Ejecución</h4>
+                        <p>Procesador ejecuta</p>
+                        <p style="font-size: 2em; margin-top: 10px;">⚙️</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 3: Comparación -->
+            <div class="section">
+                <h2>3. Diferencias entre Código Fuente, Intermedio y Objeto</h2>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Código Fuente</th>
+                            <th>Código Intermedio</th>
+                            <th>Código Objeto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nivel de Abstracción</strong></td>
+                            <td>Alto nivel</td>
+                            <td>Nivel medio</td>
+                            <td>Bajo nivel</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Legibilidad</strong></td>
+                            <td>Máxima (humanos)</td>
+                            <td>Media</td>
+                            <td>Mínima (máquina)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Independencia Hardware</strong></td>
+                            <td>Totalmente independiente</td>
+                            <td>Parcialmente independiente</td>
+                            <td>Dependiente del hardware</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Formato</strong></td>
+                            <td>Texto (C, Java, Python)</td>
+                            <td>Cuádruplos, tripletas, P-code</td>
+                            <td>Binario/ensamblador</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Optimización</strong></td>
+                            <td>No optimizado</td>
+                            <td>Optimizable</td>
+                            <td>Optimizado para CPU</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ejemplo</strong></td>
+                            <td><code>x = a + b * c;</code></td>
+                            <td><code>T1 = b * c<br>x = a + T1</code></td>
+                            <td><code>MOV R1, [b]<br>MUL R1, [c]</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Sección 4: Etapas de Traducción -->
+            <div class="section">
+                <h2>4. Etapas de la Traducción Final del Compilador</h2>
+                
+                <div class="stages-container">
+                    <div class="stage-card">
+                        <div class="number">1</div>
+                        <h4>Análisis Léxico</h4>
+                        <p>Convierte caracteres en tokens</p>
+                    </div>
+                    
+                    <div class="stage-card">
+                        <div class="number">2</div>
+                        <h4>Análisis Sintáctico</h4>
+                        <p>Construye árbol de sintaxis</p>
+                    </div>
+                    
+                    <div class="stage-card">
+                        <div class="number">3</div>
+                        <h4>Análisis Semántico</h4>
+                        <p>Verifica tipos y significado</p>
+                    </div>
+                    
+                    <div class="stage-card">
+                        <div class="number">4</div>
+                        <h4>Generación Código Intermedio</h4>
+                        <p>Produce cuádruplos o tripletas</p>
+                    </div>
+                    
+                    <div class="stage-card">
+                        <div class="number">5</div>
+                        <h4>Optimización Intermedia</h4>
+                        <p>Mejora código intermedio</p>
+                    </div>
+                    
+                    <div class="stage-card">
+                        <div class="number">6</div>
+                        <h4>Generación Código Objeto</h4>
+                        <p>Traduce a ensamblador/binario</p>
+                    </div>
+                    
+                    <div class="stage-card">
+                        <div class="number">7</div>
+                        <h4>Optimización Final</h4>
+                        <p>Optimiza para arquitectura específica</p>
+                    </div>
+                    
+                    <div class="stage-card">
+                        <div class="number">8</div>
+                        <h4>Enlazado</h4>
+                        <p>Genera ejecutable final</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 5: Mapeo de Variables -->
+            <div class="section">
+                <h2>5. Mapeo de Variables a Registros o Memoria</h2>
+                
+                <div class="definition-box">
+                    <h3>Concepto de Mapeo</h3>
+                    <p>El <span class="highlight">mapeo</span> es el proceso mediante el cual el compilador asigna variables del programa a ubicaciones físicas del hardware: <strong>registros del procesador</strong> o <strong>posiciones de memoria</strong>.</p>
+                </div>
+                
+                <div class="mapping-box">
+                    <div class="mapping-item">
+                        <h4>Variables en Registros</h4>
+                        <ul>
+                            <li><strong>Variables de uso frecuente</strong> (dentro de bucles)</li>
+                            <li><strong>Variables temporales</strong> en cálculos</li>
+                            <li><strong>Parámetros</strong> de funciones</li>
+                            <li><strong>Valores de retorno</strong></li>
+                            <li>✓ Acceso más rápido (1 ciclo de CPU)</li>
+                            <li>✗ Número limitado de registros</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mapping-item">
+                        <h4>Variables en Memoria</h4>
+                        <ul>
+                            <li><strong>Variables globales</strong></li>
+                            <li><strong>Arrays y estructuras</strong> grandes</li>
+                            <li><strong>Variables locales</strong> (stack)</li>
+                            <li><strong>Variables cuya dirección es tomada</strong> (&var)</li>
+                            <li>✓ Espacio prácticamente ilimitado</li>
+                            <li>✗ Acceso más lento (varios ciclos)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Estrategias de Asignación</h4>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Descriptor de Registros:</strong> Tabla que rastrea qué variable/valor contiene cada registro en cada momento</li>
+                        <li><strong>Descriptor de Direcciones:</strong> Tabla que indica dónde está almacenada cada variable (registro o memoria)</li>
+                        <li><strong>Asignación Estática:</strong> Variables globales en direcciones fijas de memoria</li>
+                        <li><strong>Asignación Dinámica:</strong> Variables locales en el stack (frame de activación)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Sección 6: Ejemplo de Traducción -->
+            <div class="section">
+                <h2>6. Ejemplo Completo: X = A + B * C</h2>
+                
+                <div class="translation-visual">
+                    <div class="translation-step">
+                        <h4>Paso 1: Código Fuente (C)</h4>
+                        <div class="code-block">
+<span class="keyword">int</span> A <span class="operator">=</span> 5, B <span class="operator">=</span> 3, C <span class="operator">=</span> 2, X;
+X <span class="operator">=</span> A <span class="operator">+</span> B <span class="operator">*</span> C;  <span class="comment">// X debería ser 11</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">⬇</div>
+                    
+                    <div class="translation-step">
+                        <h4>Paso 2: Código Intermedio (Cuádruplos)</h4>
+                        <div class="code-block">
+(*, B, C, T1)    <span class="comment">// T1 = B * C  (T1 = 6)</span>
+(+, A, T1, T2)   <span class="comment">// T2 = A + T1 (T2 = 11)</span>
+(=, T2, _, X)    <span class="comment">// X = T2      (X = 11)</span>
+                        </div>
+                        <p style="margin-top: 15px;"><strong>Formato:</strong> (operador, operando1, operando2, resultado)</p>
+                    </div>
+                    
+                    <div class="step-arrow">⬇</div>
+                    
+                    <div class="translation-step">
+                        <h4>Paso 3: Código Ensamblador (Pseudo-ensamblador)</h4>
+                        <div class="code-block">
+<span class="comment">; Cargar B en registro R1</span>
+LOAD R1, [B]     <span class="comment">; R1 = contenido de B (3)</span>
+
+<span class="comment">; Multiplicar R1 por C</span>
+MUL R1, [C]      <span class="comment">; R1 = R1 * contenido de C (3 * 2 = 6)</span>
+
+<span class="comment">; Cargar A en registro R2</span>
+LOAD R2, [A]     <span class="comment">; R2 = contenido de A (5)</span>
+
+<span class="comment">; Sumar R1 a R2</span>
+ADD R2, R1       <span class="comment">; R2 = R2 + R1 (5 + 6 = 11)</span>
+
+<span class="comment">; Almacenar resultado en X</span>
+STORE [X], R2    <span class="comment">; Memoria[X] = R2 (11)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">⬇</div>
+                    
+                    <div class="translation-step">
+                        <h4>Paso 4: Código Objeto (Hexadecimal - representación simplificada)</h4>
+                        <div class="code-block">
+A1 01 10  <span class="comment">; LOAD R1, [0x0010]  (dirección de B)</span>
+C2 01 14  <span class="comment">; MUL  R1, [0x0014]  (dirección de C)</span>
+A1 02 18  <span class="comment">; LOAD R2, [0x0018]  (dirección de A)</span>
+B3 02 01  <span class="comment">; ADD  R2, R1</span>
+A2 1C 02  <span class="comment">; STORE [0x001C], R2 (dirección de X)</span>
+                        </div>
+                        <p style="margin-top: 15px;"><strong>Nota:</strong> Cada instrucción se codifica en bytes específicos según la arquitectura</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 7: Ejemplo Adicional IF-ELSE -->
+            <div class="section">
+                <h2>7. Ejemplo: Estructura de Control IF-ELSE</h2>
+                
+                <div class="translation-visual">
+                    <div class="translation-step">
+                        <h4>Código Fuente</h4>
+                        <div class="code-block">
+<span class="keyword">if</span> (a > b) {
+    x <span class="operator">=</span> a;
+} <span class="keyword">else</span> {
+    x <span class="operator">=</span> b;
+}
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">⬇</div>
+                    
+                    <div class="translation-step">
+                        <h4>Código Intermedio</h4>
+                        <div class="code-block">
+(>, a, b, T1)         <span class="comment">// T1 = (a > b)</span>
+(IF_FALSE, T1, _, L1) <span class="comment">// Si T1 es falso, saltar a L1</span>
+(=, a, _, x)          <span class="comment">// x = a</span>
+(GOTO, _, _, L2)      <span class="comment">// Saltar a L2 (fin del if)</span>
+(LABEL, _, _, L1)     <span class="comment">// Etiqueta L1 (inicio del else)</span>
+(=, b, _, x)          <span class="comment">// x = b</span>
+(LABEL, _, _, L2)     <span class="comment">// Etiqueta L2 (fin del if-else)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">⬇</div>
+                    
+                    <div class="translation-step">
+                        <h4>Código Ensamblador</h4>
+                        <div class="code-block">
+    LOAD R1, [a]     <span class="comment">; Cargar a en R1</span>
+    LOAD R2, [b]     <span class="comment">; Cargar b en R2</span>
+    CMP R1, R2       <span class="comment">; Comparar R1 con R2</span>
+    JLE ELSE_LABEL   <span class="comment">; Si a <= b, saltar a ELSE</span>
+    MOV [x], R1      <span class="comment">; x = a</span>
+    JMP END_IF       <span class="comment">; Saltar al final</span>
+ELSE_LABEL:
+    MOV [x], R2      <span class="comment">; x = b</span>
+END_IF:
+    <span class="comment">; Continuar con el resto del programa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 8: Ejemplo Bucle FOR -->
+            <div class="section">
+                <h2>8. Ejemplo: Bucle FOR</h2>
+                
+                <div class="translation-visual">
+                    <div class="translation-step">
+                        <h4>Código Fuente</h4>
+                        <div class="code-block">
+<span class="keyword">int</span> sum <span class="operator">=</span> 0;
+<span class="keyword">for</span>(<span class="keyword">int</span> i<span class="operator">=</span>0; i<span class="operator"><</span>10; i<span class="operator">++</span>) {
+    sum <span class="operator">=</span> sum <span class="operator">+</span> i;
+}
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">⬇</div>
+                    
+                    <div class="translation-step">
+                        <h4>Código Intermedio</h4>
+                        <div class="code-block">
+(=, 0, _, i)           <span class="comment">// i = 0 (inicialización)</span>
+(LABEL, _, _, L1)      <span class="comment">// Inicio del bucle</span>
+(<, i, 10, T1)         <span class="comment">// T1 = (i < 10)</span>
+(IF_FALSE, T1, _, L2)  <span class="comment">// Si falso, salir del bucle</span>
+(+, sum, i, T2)        <span class="comment">// T2 = sum + i</span>
+(=, T2, _, sum)        <span class="comment">// sum = T2</span>
+(+, i, 1, T3)          <span class="comment">// T3 = i + 1</span>
+(=, T3, _, i)          <span class="comment">// i = T3 (incremento)</span>
+(GOTO, _, _, L1)       <span class="comment">// Volver al inicio</span>
+(LABEL, _, _, L2)      <span class="comment">// Fin del bucle</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">⬇</div>
+                    
+                    <div class="translation-step">
+                        <h4>Código Ensamblador</h4>
+                        <div class="code-block">
+    MOV [i], 0       <span class="comment">; i = 0</span>
+    MOV [sum], 0     <span class="comment">; sum = 0</span>
+LOOP_START:
+    LOAD R1, [i]
+    CMP R1, 10       <span class="comment">; Comparar i con 10</span>
+    JGE LOOP_END     <span class="comment">; Si i >= 10, salir</span>
+    
+    LOAD R2, [sum]
+    ADD R2, R1       <span class="comment">; R2 = sum + i</span>
+    STORE [sum], R2  <span class="comment">; Guardar nuevo sum</span>
+    
+    INC R1           <span class="comment">; i++</span>
+    STORE [i], R1
+    JMP LOOP_START   <span class="comment">; Repetir</span>
+LOOP_END:
+    <span class="comment">; sum contiene ahora 45 (suma de 0 a 9)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 9: Transformaciones por Fase -->
+            <div class="section">
+                <h2>9. Transformaciones Realizadas en Cada Fase</h2>
+                
+                <div class="example-box">
+                    <h4>Fase 1-3: Análisis (Front-End)</h4>
+                    <p><strong>Entrada:</strong> Código fuente en texto</p>
+                    <p><strong>Transformaciones:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>Tokenización de caracteres</li>
+                        <li>Construcción de árboles de sintaxis</li>
+                        <li>Verificación de tipos y semántica</li>
+                        <li>Detección de errores sintácticos y semánticos</li>
+                    </ul>
+                    <p><strong>Salida:</strong> Árbol de sintaxis abstracta (AST) validado</p>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Fase 4-5: Optimización (Middle-End)</h4>
+                    <p><strong>Entrada:</strong> AST validado</p>
+                    <p><strong>Transformaciones:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>Generación de código de tres direcciones (cuádruplos)</li>
+                        <li>Eliminación de subexpresiones comunes</li>
+                        <li>Propagación de copias y constantes</li>
+                        <li>Eliminación de código muerto</li>
+                        <li>Optimización de bucles</li>
+                    </ul>
+                    <p><strong>Salida:</strong> Código intermedio optimizado</p>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Fase 6-7: Generación de Código (Back-End)</h4>
+                    <p><strong>Entrada:</strong> Código intermedio optimizado</p>
+                    <p><strong>Transformaciones:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>Selección de instrucciones para arquitectura objetivo</li>
+                        <li>Asignación de registros (register allocation)</li>
+                        <li>Ordenamiento de instrucciones (instruction scheduling)</li>
+                        <li>Pipelining y optimizaciones específicas del procesador</li>
+                        <li>Generación de código máquina/ensamblador</li>
+                    </ul>
+                    <p><strong>Salida:</strong> Código objeto (.o, .obj)</p>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Fase 8: Enlazado</h4>
+                    <p><strong>Entrada:</strong> Archivos de código objeto</p>
+                    <p><strong>Transformaciones:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>Resolución de símbolos externos</li>
+                        <li>Relocalización de direcciones</li>
+                        <li>Enlazado de bibliotecas estáticas/dinámicas</li>
+                        <li>Generación de tabla de símbolos final</li>
+                    </ul>
+                    <p><strong>Salida:</strong> Archivo ejecutable (.exe, .out, etc.)</p>
+                </div>
+            </div>
+            
+            <!-- Referencias -->
+            <div class="references">
+                <h3>Referencias Académicas</h3>
+                <ol>
+                    <li>
+                        <strong>Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2007).</strong> 
+                        <em>Compilers: Principles, Techniques, and Tools</em> (2nd ed.). 
+                        Pearson Education. (El "Dragon Book" - Referencia clásica en compiladores)
+                        <br><small>Capítulos 6-8: Generación de código intermedio y código objeto</small>
+                    </li>
+                    
+                    <li>
+                        <strong>Cooper, K. D., & Torczon, L. (2011).</strong> 
+                        <em>Engineering a Compiler</em> (2nd ed.). 
+                        Morgan Kaufmann Publishers.
+                        <br><small>Capítulos 10-13: Traducción de código y optimización final</small>
+                    </li>
+                    
+                    <li>
+                        <strong>Muchnick, S. S. (1997).</strong> 
+                        <em>Advanced Compiler Design and Implementation</em>. 
+                        Morgan Kaufmann Publishers.
+                        <br><small>Parte IV: Generación de código y asignación de registros</small>
+                    </li>
+                    
+                    <li>
+                        <strong>Appel, A. W., & Palsberg, J. (2002).</strong> 
+                        <em>Modern Compiler Implementation in Java</em> (2nd ed.). 
+                        Cambridge University Press.
+                        <br><small>Capítulos 9-11: Del árbol de sintaxis abstracta al código máquina</small>
+                    </li>
+                    
+                    <li>
+                        <strong>Fischer, C. N., Cytron, R. K., & LeBlanc, R. J. (2009).</strong> 
+                        <em>Crafting a Compiler</em>. 
+                        Addison-Wesley Professional.
+                        <br><small>Capítulos 12-14: Generación y optimización de código objeto</small>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
